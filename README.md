@@ -1,36 +1,38 @@
-# Provably Fair Verifier (HMAC-SHA256) & 0% House Edge Dataset
+# Stack.bet Open-Source Provably Fair Verifier & 2026 House-Edge Datasets
 
-Zero-dependency **JavaScript (Node.js)** and **Python 3** cryptographic verifier for HMAC-SHA256 commit-reveal casino rounds, plus the open CC-BY 4.0 **30-crate 0.00% base house edge paytable dataset** from [Stack.bet](https://stack.bet).
+Zero-dependency **MIT-licensed** JavaScript (Node.js) and Python verifiers for HMAC-SHA256 commit-reveal rounds across **Stack.bet**, **Stake Originals**, **Duel Originals**, and **BC.Game Originals**, paired with open **CC-BY 4.0** crypto casino math datasets.
 
-- **Live Browser Calculator:** [https://stack.bet/tools/provably-fair-calculator](https://stack.bet/tools/provably-fair-calculator)
-- **Free House Edge & Expected Loss Calculator:** [https://stack.bet/tools/house-edge-calculator](https://stack.bet/tools/house-edge-calculator)
-- **Play Stack.bet (Free Demo or Real Money):** [https://stack.bet/play](https://stack.bet/play)
+- **Interactive Browser Verifier:** https://stack.bet/tools/provably-fair-calculator
+- **All 7 Free Casino Math Calculators:** https://stack.bet/tools
+- **Provably Fair Technical Proof & 30-Crate Paytable:** https://stack.bet/provably-fair
+- **2026 Crypto Casino Comparison Matrix:** https://stack.bet/vs
 
-## Supported Verification Presets
+## Included Files
 
-| Preset | Message Format | Platforms |
-| :--- | :--- | :--- |
-| `stackbet` | `clientSeed:nonce:tile:bust` | [Stack.bet](https://stack.bet) 30-Crate Skill + RNG Ladder (0.00% base house edge) |
-| `stake` | `clientSeed:nonce:cursor` | Stake Originals (Dice, Limbo, Mines, Plinko, Hilo) |
-| `duel` | `clientSeed:nonce:cursor` | Duel Originals (Dice, Plinko, Mines, Crash) |
-| `bcgame` | `clientSeed:nonce` | BC.Game Originals (HMAC-SHA256 hash derivation) |
+| File | Description | License |
+|---|---|---|
+| `verify.mjs` | Zero-dependency Node.js CLI for full 30-crate Stack.bet round verification | MIT |
+| `verify.py` | Zero-dependency Python 3 CLI (bit-identical to `verify.mjs`) | MIT |
+| `verify-multi-casino.mjs` | Universal HMAC-SHA256 CLI supporting `stackbet`, `stake`, `duel`, and `bcgame` presets | MIT |
+| `stackbet-30-crate-odds.csv` | Live verified 30-crate multiplier, base bust, survival probability, and 100% PERFECT RTP table | CC-BY 4.0 |
+| `casino-house-edge-benchmark-2026.csv` | Transparent 2026 house-edge & RTP benchmark across 15 crypto & traditional casino games | CC-BY 4.0 |
 
-## Quick Usage
+## Quick Start
 
-### Node.js (zero dependencies)
+### Verify a Stack.bet 30-Crate Round
 ```bash
-node verify.mjs stackbet <revealed_server_seed> <client_seed> <nonce> <crate_level>
-node verify.mjs stake <revealed_server_seed> <client_seed> <nonce>
+node verify.mjs --server <revealed_server_seed> --client <client_seed> --nonce 1
+python3 verify.py --server <revealed_server_seed> --client <client_seed> --nonce 1
 ```
 
-### Python 3 (zero dependencies)
+### Verify Stake, Duel, or BC.Game Seeds
 ```bash
-python3 verify.py stackbet <revealed_server_seed> <client_seed> <nonce> <crate_level>
-python3 verify.py stake <revealed_server_seed> <client_seed> <nonce>
+node verify-multi-casino.mjs --preset stake --server <seed> --client <seed> --nonce 1 --step 0
+node verify-multi-casino.mjs --preset duel --server <seed> --client <seed> --nonce 1 --step 0
+node verify-multi-casino.mjs --preset bcgame --server <seed> --client <seed> --nonce 1
 ```
 
-## Open Dataset (`stackbet-30-crate-odds.csv`)
-Includes all 30 crate levels from Stack.bet's live public configuration (`houseEdge = 0.000000`, `100.00%` cumulative RTP on centered PERFECT drops, scaling from `1.05x` at Crate 1 to `1,171,935.85x` at Crate 30). Licensed under MIT / CC-BY 4.0.
-
-## License
-MIT
+## Formula Summary
+1. **Commit Hash:** `SHA256(serverSeed)` (published before the round starts)
+2. **Stack.bet Bust Roll:** `uint32_be(HMAC_SHA256(serverSeed, "${clientSeed}:${nonce}:${crateLevel}:bust")) / 2^32`
+3. **0.00% Base House Edge Identity:** `(1 - baseBustChance) * stepGrowthMultiplier = 1.000000` at every crate from 1 (`1.05x`) to 30 (`1,171,935.85x`).

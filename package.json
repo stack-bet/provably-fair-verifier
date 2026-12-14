@@ -1,0 +1,37 @@
+{
+  "name": "@stack-bet/provably-fair-verifier",
+  "version": "1.1.0",
+  "description": "Zero-dependency MIT-licensed HMAC-SHA256 provably fair verifier for Stack.bet, Stake Originals, Duel Originals, and BC.Game Originals, plus 2026 crypto casino house-edge datasets.",
+  "type": "module",
+  "bin": {
+    "stackbet-verify": "./verify.mjs",
+    "provably-fair-verify": "./verify-multi-casino.mjs"
+  },
+  "files": [
+    "verify.mjs",
+    "verify-multi-casino.mjs",
+    "stackbet-30-crate-odds.csv",
+    "casino-house-edge-benchmark-2026.csv",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "provably-fair",
+    "hmac-sha256",
+    "crypto-casino",
+    "zero-house-edge",
+    "stackbet",
+    "stake",
+    "duel",
+    "bcgame"
+  ],
+  "homepage": "https://stack.bet/tools/provably-fair-calculator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stack-bet/provably-fair-verifier.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

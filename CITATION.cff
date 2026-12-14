@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this verifier or the 2026 crypto casino house-edge dataset, please cite it as below."
+title: "Stack.bet Open-Source Multi-Casino Provably Fair Verifier & 2026 House-Edge Benchmark Dataset"
+version: 1.1.0
+date-released: 2026-12-14
+license: MIT
+url: "https://stack.bet/provably-fair"
+repository-code: "https://github.com/stack-bet/provably-fair-verifier"
+authors:
+  - name: "Stack.bet Engineering & Quantitative Research"
+keywords:
+  - provably-fair
+  - hmac-sha256
+  - crypto-casino
+  - zero-house-edge
+  - gambling-math
+  - dataset

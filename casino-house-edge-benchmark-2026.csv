@@ -1,0 +1,16 @@
+platform,game_type,base_house_edge_pct,theoretical_rtp_pct,zero_edge_daily_cap,skill_factor,provably_fair_protocol,max_multiplier,expected_loss_per_10k_usd,notes
+Stack.bet,30-Crate Skill Stacking,0.00,100.00,Uncapped,High (real-time timing + cashout),HMAC-SHA256 commit-reveal + open-source MIT verifier,1171935.85,0.00,0.00% base edge on centered PERFECT drops; +2% to +18% transparent offset grades
+Duel.com,Select 0% Originals,0.00,100.00,Daily allowance cap applies,None (pure RNG),HMAC-SHA256 commit-reveal,Variable,0.00,Zero edge applies up to daily cap before fallback house edge
+Stake.com,Stake Originals (Dice/Crash/Plinko/Mines/Limbo),1.00,99.00,N/A,None (pure RNG),HMAC-SHA256 commit-reveal,1000000.00,100.00,1.00% base edge before VIP rakeback (0.75%-0.90% effective with VIP)
+BC.Game,BC Originals (Dice/Crash/Limbo),1.00,99.00,N/A,None (pure RNG),HMAC-SHA256 / Hash chain,1000000.00,100.00,1.00% to 2.00% depending on original title
+Shuffle.com,Shuffle Originals,1.00,99.00,N/A,None (pure RNG),HMAC-SHA256 commit-reveal,Variable,100.00,1.00% base edge on flagship Originals
+Roobet,Roobet Originals (Crash/Towers/Mines),1.00,99.00,N/A,None (pure RNG),Provably fair Originals,Variable,100.00,1.00% to 3.00% across house games
+Rollbit,Rollbit House Games,1.00,99.00,N/A,None (pure RNG),Provably fair Originals,Variable,100.00,1.00% to 5.00% depending on game mode
+Rainbet,Rainbet Originals,1.00,99.00,N/A,None (pure RNG),Provably fair Originals,Variable,100.00,Standard 1% to 2% originals / 3%+ third-party slots
+Winna.com,Winna Originals,1.00,99.00,N/A,None (pure RNG),Provably fair Originals,Variable,100.00,Standard 1% to 2% originals / 3%+ third-party slots
+Standard Casino,Blackjack (Optimal Basic Strategy),0.50,99.50,N/A,Medium (decision tree),Shuffled shoe / studio RNG,2.50,50.00,Assumes 3:2 blackjack payout and strict basic strategy
+Standard Casino,Baccarat (Banker Bet),1.06,98.94,N/A,None,Shuffled shoe / studio RNG,1.95,106.00,Includes standard 5% banker commission
+Standard Casino,European Roulette (Single Zero),2.70,97.30,N/A,None,Wheel / RNG,36.00,270.00,Single zero pocket (1/37 edge)
+Standard Casino,Online Video Slots (Typical 96% RTP),4.00,96.00,N/A,None,Closed third-party studio RNG,10000.00,400.00,Typical Pragmatic/Hacksaw default RTP setting
+Standard Casino,American Roulette (Double Zero),5.26,94.74,N/A,None,Wheel / RNG,36.00,526.00,Double zero pockets (2/38 edge)
+Standard Casino,Keno (Typical Online),20.00,80.00,N/A,None,RNG,Variable,2000.00,One of the highest house edges in online gambling
